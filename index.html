@@ -21,7 +21,15 @@
 .stage-card{position:relative;isolation:isolate;overflow:hidden;align-self:stretch;display:grid;justify-items:center;align-content:end;min-height:490px;border:1px solid #e8c7cd;border-radius:30px;background:radial-gradient(ellipse 72% 65% at 51% 43%,#fff9f5 0%,#fce8e6 53%,transparent 100%),linear-gradient(137deg,#e2aeb9,#f4d5d7 50%,#d9a1af)}
 .stage-card:before{content:"";position:absolute;z-index:-1;top:9%;left:16%;width:69%;aspect-ratio:1;border:1px solid #fff8f5;border-radius:100%}.stage-head{position:absolute;top:18px;left:18px;right:18px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px}.stage-tag{padding:6px 9px;border:1px solid #cba3ae;background:#fff8f6e8;border-radius:7px;color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}.stage-num{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--accent)}
 .wrap{position:relative;width:100%;max-width:720px;aspect-ratio:1230/1040;margin-bottom:35px}.poster,#stage{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.poster{pointer-events:none}.wrap.ready .poster{visibility:hidden}#stage{display:block} .wrap.ready #stage{cursor:pointer}
-.motion-control{position:absolute;z-index:3;bottom:13px;left:50%;transform:translateX(-50%);min-height:40px;padding:6px 14px;border:1px solid #bb8f9b;border-radius:99px;background:#fff8f6;color:var(--ink);white-space:nowrap;font-size:12px;font-weight:700;cursor:pointer}.motion-control[hidden]{display:none}.motion-control:hover{background:white}.motion-control svg{vertical-align:-2px;margin-left:2px}.bubble{position:absolute;z-index:4;top:9%;left:50%;padding:6px 12px;min-width:0;max-width:82%;border-radius:99px;background:#fffaf7;color:var(--ink);font-size:12px;font-weight:700;box-shadow:0 6px 20px #42132422;opacity:0;transform:translate(-50%,5px);transition:opacity .22s,transform .22s;pointer-events:none}.bubble.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.bubble[data-side=l]{left:27%}.bubble[data-side=r]{left:74%}.bubble a{text-underline-offset:3px}
+.motion-control{position:absolute;z-index:3;bottom:13px;left:50%;transform:translateX(-50%);min-height:40px;padding:6px 14px;border:1px solid #bb8f9b;border-radius:99px;background:#fff8f6;color:var(--ink);white-space:nowrap;font-size:12px;font-weight:700;cursor:pointer}.motion-control[hidden]{display:none}.motion-control:hover{background:white}.motion-control svg{vertical-align:-2px;margin-left:2px}
+.stage-card{--mx:0px;--my:0px}.wrap{transform:translate3d(var(--mx),var(--my),0)}#stage{touch-action:pan-y}
+.stage-controls{position:absolute;z-index:3;bottom:12px;left:10px;right:10px;display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}
+.stage-controls .motion-control{position:static;transform:none;min-height:44px;border-radius:10px;background:#fffaf6f2}
+.stage-controls .motion-control[aria-pressed=true]{background:#742940;color:white;border-color:#742940}
+.stage-tip{flex-basis:100%;color:var(--ink);text-align:center;font-size:11px;font-weight:700;line-height:1.2;margin:0}
+.wrap{margin-bottom:77px}.bubble{width:max-content}
+@media(max-width:760px){.stage-head{top:12px}.stage-controls{bottom:10px}.stage-tip{font-size:10.5px}.stage-controls .motion-control{min-height:44px;padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.wrap{transform:none}}.bubble{position:absolute;z-index:4;top:9%;left:50%;padding:6px 12px;min-width:0;max-width:82%;border-radius:99px;background:#fffaf7;color:var(--ink);font-size:12px;font-weight:700;box-shadow:0 6px 20px #42132422;opacity:0;transform:translate(-50%,5px);transition:opacity .22s,transform .22s;pointer-events:none}.bubble.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.bubble[data-side=l]{left:27%}.bubble[data-side=r]{left:74%}.bubble a{text-underline-offset:3px}
 .stripe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 24px;padding-block:18px;border-block:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:600}.stripe strong{color:var(--ink);font-size:12px;letter-spacing:.11em;text-transform:uppercase}.stripe span{word-spacing:.08em}
 .section{padding-block:clamp(65px,9vw,125px)}.section h2,.contact h2{font-family:var(--display);font-size:clamp(34px,5vw,63px);line-height:1.05;letter-spacing:-.063em;margin-top:11px}.section-top{display:grid;grid-template-columns:1fr .7fr;gap:18px;align-items:end;margin-bottom:30px}.section-top>p{color:var(--muted);max-width:38ch;justify-self:end}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.work{min-width:0;padding:23px;display:flex;flex-direction:column;gap:13px;background:var(--white);border:1px solid var(--line);border-radius:20px}.work:nth-child(2){background:#f3e0e1}.work:nth-child(3){background:#f0e5dc}.work svg{width:47px;height:47px;display:block;color:var(--accent);stroke:currentColor;stroke-width:1.35;fill:none}.work .number{align-self:flex-end;margin-top:-52px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.15em}.work h3{margin-top:20px;font-family:var(--display);letter-spacing:-.045em;font-size:clamp(22px,2.3vw,29px);line-height:1.14}.work p{font-size:15px;color:var(--muted);line-height:1.6}.tag{align-self:start;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-top:auto;padding-top:10px}
@@ -58,7 +66,7 @@
       <canvas id="stage" role="img" aria-label="Illustrated character working at a laptop"></canvas>
       <p class="bubble" data-side="c"></p>
     </div>
-    <button class="motion-control" type="button" hidden><span class="hint-text">Play greeting</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 8-8m-5 0h5v5"/></svg></button>
+    <div class="stage-controls"><button class="motion-control greet-control" type="button" hidden><span class="hint-text">Play greeting</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 8-8m-5 0h5v5"/></svg></button><button class="motion-control tilt-control" type="button" aria-pressed="false" hidden>Enable tilt</button><p class="stage-tip" role="status" hidden></p></div>
   </div>
 </section>
 <div class="stripe bound" aria-label="Markets and platforms">
@@ -100,18 +108,33 @@
    In React: call it in useEffect with a ref and return the destroy function. */
 function mountHero(root,opt){
   const C=opt.counts,FPS=12,base=opt.base||'frames/',$=s=>root.querySelector(s);
-  const cv=$('#stage'),ctx=cv.getContext('2d'),wrap=$('.wrap'),bub=$('.bubble'),hintEl=$('.hint-text'),control=$('.motion-control');
+  const cv=$('#stage'),ctx=cv.getContext('2d'),wrap=$('.wrap'),bub=$('.bubble'),control=$('.greet-control'),motion=$('.tilt-control'),tip=$('.stage-tip'),card=$('.stage-card');
   const ghost=document.createElement('canvas'),gx=ghost.getContext('2d');
-  const mob=matchMedia('(max-width:820px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const touch=matchMedia('(hover:none)').matches;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const touch=matchMedia('(any-pointer:coarse)').matches||navigator.maxTouchPoints>0;
   if(reduce||!ctx)return;
-  hintEl.textContent='Play greeting';
   const REACT={left:{n:'left',peak:30,hold:[30,C.left-1]},right:{n:'right',peak:28,hold:[28,C.right-1]}};
   const GREET=['g1','g2','g3'];
-  const imgs={};let W=0,H=0,ghostA=0,ready=false,visible=true,S={mode:'idle',n:'idle',t:0,dir:1},zone=null,pend=0,bt=0,raf=0,last=0;
+  const imgs={},pending={};let W=0,H=0,ghostA=0,ready=false,visible=true,S={mode:'idle',n:'idle',t:0,dir:1},zone=null,pend=0,bt=0,raf=0,last=0;
 
   const url=(n,i)=>opt.frames?opt.frames[n][i]:base+n+'_'+String(i).padStart(2,'0')+'.webp';
-  const load=n=>Promise.all(Array.from({length:C[n]},(_,i)=>{const im=new Image();im.src=url(n,i);return im.decode().then(()=>im,()=>null)})).then(a=>a.every(Boolean)?(imgs[n]=a):null);
+  const load=n=>imgs[n]?Promise.resolve(imgs[n]):pending[n]||(pending[n]=
+    Promise.all(Array.from({length:C[n]},(_,i)=>{const im=new Image();im.src=url(n,i);return im.decode().then(()=>im,()=>null)}))
+      .then(a=>a.every(Boolean)?(imgs[n]=a):null).finally(()=>delete pending[n]));
+  const warmSides=()=>Promise.all([load('left'),load('right')]);
+  const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
+  let destX=0,destY=0,shiftX=0,shiftY=0,gesture=null,skipClick=0,moveTicket=0;
+  let tiltOn=false,tiltBase=null,filtered=0,tiltZone='center',tiltTimer=0,requesting=false;
+  const status=t=>{tip.textContent=t;tip.hidden=!t};
+  const normalTip=()=>touch?'Tap to wave, or swipe left or right.':'Move across the character, or play the greeting.';
+  function setShift(x=0,y=0){destX=clamp(x,-8,8);destY=clamp(y,-6,6)}
+  function easeShift(dt){
+    const blend=1-Math.exp(-dt*12);
+    const x=shiftX+(destX-shiftX)*blend,y=shiftY+(destY-shiftY)*blend;
+    if(Math.abs(x-shiftX)+Math.abs(y-shiftY)<.015)return;
+    shiftX=x;shiftY=y;card.style.setProperty('--mx',x.toFixed(2)+'px');card.style.setProperty('--my',y.toFixed(2)+'px');
+  }
+
 
   function say(t,side,link){
     clearTimeout(bt);bub.classList.remove('on');bub.replaceChildren();if(!t)return;
@@ -123,7 +146,7 @@ function mountHero(root,opt){
   function snap(){if(!W)return;gx.clearRect(0,0,W,H);gx.drawImage(cv,0,0);ghostA=1}
   function toIdle(){snap();S={mode:'idle',n:'idle',t:0,dir:1}}
   function trigger(z){
-    if(!ready||!visible)return;
+    if(!ready||!visible||S.mode==='greet')return;
     if(z==='center'){
       if(S.mode==='greet'||!(imgs.g1&&imgs.g2&&imgs.g3))return;
       snap();S={mode:'greet',n:'g1',t:0,gi:0};say("Hey, it's you!",'c');
@@ -170,24 +193,70 @@ function mountHero(root,opt){
   function frame(now){
     raf=requestAnimationFrame(frame);
     const dt=Math.min(.05,(now-last)/1000||0);last=now;
-    step(dt,now);if(ghostA>0)ghostA=Math.max(0,ghostA-dt/.32);draw();
+    easeShift(dt);step(dt,now);if(ghostA>0)ghostA=Math.max(0,ghostA-dt/.32);draw();
   }
   function size(){
     const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);
     if(w&&(w!==W||h!==H)){W=cv.width=ghost.width=w;H=cv.height=ghost.height=h;ghostA=0}
   }
-  const zoneOf=x=>{const r=root.getBoundingClientRect(),p=(x-r.left)/r.width;return p<.34?'left':p>.66?'right':'center'};
-  function onMove(e){
-    if(e.pointerType==='touch'||mob.matches)return;
-    if(e.target.closest('a,button'))return;
-    const z=zoneOf(e.clientX);if(z===zone)return;
-    zone=z;clearTimeout(pend);pend=setTimeout(()=>trigger(z),z==='center'?170:110);
+  function cue(z){
+    const ticket=++moveTicket;
+    if(z==='center'){trigger(z);return}
+    if(imgs[z]){trigger(z);return}
+    load(z).then(()=>{if(ticket===moveTicket)trigger(z)});
   }
-  function onLeave(){zone=null;clearTimeout(pend)}
-  const onTap=()=>trigger('center');
+  function onMove(e){
+    if(e.pointerType==='touch'||e.target.closest('a,button'))return;
+    const r=card.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width,0,1),y=clamp((e.clientY-r.top)/r.height,0,1);
+    setShift((x-.5)*16,(y-.5)*12);
+    const z=x<.32?'left':x>.68?'right':'center';
+    if(z===zone)return;
+    zone=z;clearTimeout(pend);moveTicket++;pend=setTimeout(()=>cue(z),z==='center'?190:70);
+  }
+  function onLeave(e){if(e.pointerType==='touch')return;zone=null;clearTimeout(pend);moveTicket++;if(!tiltOn)setShift()}
+  function onTouchStart(e){if(e.pointerType!=='touch'||!e.isPrimary)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY};warmSides()}
+  function onTouchEnd(e){
+    if(!gesture||gesture.id!==e.pointerId)return;
+    const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;
+    if(Math.abs(dx)<35||Math.abs(dx)<Math.abs(dy)*1.25)return;
+    skipClick=performance.now()+550;cue(dx<0?'left':'right');
+  }
+  function onTouchCancel(){gesture=null}
+  const onTap=()=>{if(performance.now()>=skipClick)cue('center')};
+  const onButton=()=>cue('center');
+  function onTilt(e){
+    if(!tiltOn||!visible||!Number.isFinite(e.gamma))return;
+    const angle=screen.orientation?.angle??window.orientation??0;
+    const raw=angle===90?(e.beta??0):angle===270||angle===-90?-(e.beta??0):angle===180?-e.gamma:e.gamma;
+    if(!tiltBase||tiltBase.angle!==angle){tiltBase={raw,angle};filtered=0;tiltZone='center';clearTimeout(tiltTimer);status('Tilt left or right. You can still swipe or tap.');return}
+    filtered+=(clamp((raw-tiltBase.raw+540)%360-180,-30,30)-filtered)*.25;
+    setShift(filtered*.30,0);
+    if(Math.abs(filtered)<6){tiltZone='center';return}
+    const next=filtered<-13?'left':filtered>13?'right':tiltZone;
+    if(next!==tiltZone){tiltZone=next;cue(next)}
+  }
+  function stopTilt(message=normalTip()){
+    clearTimeout(tiltTimer);window.removeEventListener('deviceorientation',onTilt);
+    tiltOn=false;tiltBase=null;tiltZone='center';filtered=0;moveTicket++;setShift();motion.textContent='Enable tilt';motion.setAttribute('aria-pressed','false');status(message);
+  }
+  async function toggleMotion(){
+    if(tiltOn){stopTilt();return}
+    if(requesting)return;
+    requesting=true;
+    try{
+      const request=window.DeviceOrientationEvent?.requestPermission;
+      if(typeof request==='function'&&await request.call(window.DeviceOrientationEvent)!=='granted'){status('Tilt permission is off. Swipe or tap instead.');return}
+      tiltOn=true;tiltBase=null;motion.textContent='Turn tilt off';motion.setAttribute('aria-pressed','true');
+      status('Hold the phone steady to calibrate.');warmSides();window.addEventListener('deviceorientation',onTilt,{passive:true});
+      tiltTimer=setTimeout(()=>{if(!tiltBase)stopTilt('No motion detected. Swipe or tap instead.')},2200);
+    }catch{stopTilt('Tilt isn’t available here. Swipe or tap instead.')}
+    finally{requesting=false}
+  }
   let io;
   const ro=new ResizeObserver(()=>{size();if(ready)draw()});ro.observe(cv);
-  root.addEventListener('pointermove',onMove,{passive:true});root.addEventListener('pointerleave',onLeave);cv.addEventListener('click',onTap);control.addEventListener('click',onTap);
+  card.addEventListener('pointermove',onMove,{passive:true});card.addEventListener('pointerleave',onLeave);
+  cv.addEventListener('pointerdown',onTouchStart);cv.addEventListener('pointerup',onTouchEnd);cv.addEventListener('pointercancel',onTouchCancel);
+  cv.addEventListener('click',onTap);control.addEventListener('click',onButton);motion.addEventListener('click',toggleMotion);
 
   load('idle').then(()=>{
     if(!imgs.idle)return;
@@ -196,18 +265,22 @@ function mountHero(root,opt){
       io=new IntersectionObserver(([entry])=>{
         visible=entry.isIntersecting;
         if(visible&&!raf){last=0;raf=requestAnimationFrame(frame)}
-        if(!visible&&raf){cancelAnimationFrame(raf);raf=0}
+        if(!visible&&raf){cancelAnimationFrame(raf);raf=0;setShift();if(tiltOn){tiltBase=null;filtered=0;tiltZone='center'}}
       });
       io.observe(root);
     }else raf=requestAnimationFrame(frame);
     return Promise.all(['g1','g2','g3'].map(load)).then(()=>{
-      if(imgs.g1&&imgs.g2&&imgs.g3)control.hidden=false;
-      if(!touch&&!mob.matches)return Promise.all(['left','right'].map(load));
+      if(imgs.g1&&imgs.g2&&imgs.g3){control.hidden=false;status(normalTip());motion.hidden=!(touch&&isSecureContext&&'DeviceOrientationEvent' in window)}
+      if(!touch)return warmSides();
     });
   });
 
-  return()=>{cancelAnimationFrame(raf);ro.disconnect();io?.disconnect();control.removeEventListener('click',onTap);clearTimeout(pend);clearTimeout(bt);
-    root.removeEventListener('pointermove',onMove);root.removeEventListener('pointerleave',onLeave);cv.removeEventListener('click',onTap)};
+  return()=>{
+    stopTilt();cancelAnimationFrame(raf);ro.disconnect();io?.disconnect();clearTimeout(pend);clearTimeout(bt);
+    card.removeEventListener('pointermove',onMove);card.removeEventListener('pointerleave',onLeave);
+    cv.removeEventListener('pointerdown',onTouchStart);cv.removeEventListener('pointerup',onTouchEnd);cv.removeEventListener('pointercancel',onTouchCancel);
+    cv.removeEventListener('click',onTap);control.removeEventListener('click',onButton);motion.removeEventListener('click',toggleMotion);
+  };
 }
 window.__F=null;
 mountHero(document.getElementById('hero'),{counts:{"g1": 23, "g2": 49, "g3": 41, "idle": 37, "left": 49, "right": 41},frames:window.__F});
