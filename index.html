@@ -2,113 +2,128 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Selva | Amazon Account Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Selva M, marketplace manager focused on Amazon catalog operations, account health and fulfilment.">
+<meta name="theme-color" content="#f8f1ed">
+<title>Selva M · Marketplace Manager</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--nav-h:76px;--ink:#43202a;--muted:#8c5d69;--font:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;min-height:100%;font-family:var(--font);color:var(--ink);background:#f7ecee;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-
-/* demo nav: replace with your real navigation, keep --nav-h in sync */
-.nav{position:absolute;z-index:10;top:env(safe-area-inset-top,0px);left:0;right:0;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,80px);font-size:14px;font-weight:600;letter-spacing:.02em}
-.nav a{color:var(--ink);text-decoration:none;opacity:.8;margin-left:28px}
-.nav a:first-child{margin:0;opacity:1}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;
-  background:linear-gradient(90deg,#b9808c 0%,#d7a5af 13%,#ecd0d5 28%,#faf1f3 41%,#fff 50%,#faf1f3 59%,#ecd0d5 72%,#d7a5af 87%,#b9808c 100%)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 36% 62% at 50% 50%,#fff 0%,rgba(255,255,255,.96) 40%,rgba(255,255,255,0) 100%),
-             radial-gradient(120% 90% at 50% 45%,rgba(255,255,255,0) 55%,rgba(140,70,85,.10) 100%)}
-.wrap{position:absolute;left:50%;bottom:0;height:min(calc(100vh - var(--nav-h) - 12px),920px);height:min(calc(100svh - var(--nav-h) - 12px),920px);
-  aspect-ratio:1230/1040;transform:translateX(-43%);opacity:0;transition:opacity .8s ease}
-.wrap.ready{opacity:1}
-.wrap::before{content:"";position:absolute;inset:-6% -8% 0 -8%;z-index:-1;background:radial-gradient(closest-side,#fff 0%,rgba(255,255,255,.9) 45%,rgba(255,255,255,0) 100%)}
-.wrap::after{content:"";position:absolute;left:8%;right:2%;bottom:-1%;height:9%;z-index:-1;background:radial-gradient(closest-side,rgba(130,60,78,.22),rgba(130,60,78,0));filter:blur(6px)}
-#stage{display:block;width:100%;height:100%;cursor:pointer}
-
-.note{position:absolute;z-index:3;left:clamp(24px,5vw,84px);top:50%;transform:translateY(-50%);max-width:240px}
-.hi{display:block;font-size:clamp(22px,2.1vw,30px);font-weight:600;letter-spacing:-.015em;line-height:1.15}
-.role{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.hint{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;font-weight:500;color:var(--muted)}
-.cur{position:relative;width:22px;height:22px;flex:none}
-.cur svg{position:absolute;left:3px;top:1px;width:15px;height:15px;animation:nudge 2.8s ease-in-out infinite}
-.cur i{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;border:1px solid rgba(140,93,105,.45);animation:ring 2.8s ease-out infinite}
-@keyframes nudge{0%,100%{transform:translate(0,0)}30%{transform:translate(-5px,1px)}70%{transform:translate(9px,-1px)}}
-@keyframes ring{0%,25%{transform:scale(.6);opacity:0}45%{opacity:.9}100%{transform:scale(1.5);opacity:0}}
-
-.bubble{position:absolute;z-index:4;padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:500;letter-spacing:.02em;white-space:nowrap;
-  background:rgba(255,255,255,.86);color:var(--ink);box-shadow:0 8px 24px rgba(120,50,65,.13);opacity:0;transform:translateY(5px);
-  transition:opacity .35s ease,transform .35s ease;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.bubble.on{opacity:1;transform:none}
-.bubble[data-side=l]{left:0%;top:16%}
-.bubble[data-side=r]{left:70%;top:14%}
-.bubble[data-side=c]{left:57%;top:9%}
-.bubble a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;pointer-events:auto}
-.bubble svg{width:11px;height:11px}
-
-@media (max-width:820px){
-  :root{--nav-h:64px}
-  .hero{display:flex;flex-direction:column;align-items:center;padding-top:var(--nav-h);
-    background:linear-gradient(90deg,#d0a0aa 0%,#ecd0d5 22%,#fff 50%,#ecd0d5 78%,#d0a0aa 100%)}
-  .hero::before{background:radial-gradient(ellipse 80% 48% at 50% 62%,#fff 0%,rgba(255,255,255,.95) 45%,rgba(255,255,255,0) 100%)}
-  .note{position:static;transform:none;text-align:center;max-width:none;margin:14px 20px 0}
-  .hi{font-size:24px}
-  .hint{justify-content:center;margin-top:12px}
-  .wrap{position:relative;left:auto;bottom:auto;transform:none;width:100vw;height:auto;margin-top:auto}
-  .bubble[data-side=c],.bubble[data-side=l],.bubble[data-side=r]{left:50%;top:6%;transform:translate(-50%,5px)}
-  .bubble.on{transform:translate(-50%,0)}
-}
-@media (prefers-reduced-motion:reduce){.cur svg,.cur i{animation:none}}
+:root{color-scheme:light;--paper:#f8f1ed;--ink:#321d26;--muted:#644c56;--warm:#f0d2d5;--accent:#742940;--line:#e3d2d3;--white:#fffaf7;--content:1240px;--sans:"DM Sans",system-ui,sans-serif;--display:"Manrope",system-ui,sans-serif}
+*,:before,:after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}a{color:inherit}button{font:inherit}h1,h2,h3,p{margin:0}img{max-width:100%;display:block}a:focus-visible,button:focus-visible{outline:3px solid #8e3853;outline-offset:5px}.bound{width:min(var(--content),calc(100% - clamp(32px,8vw,112px)));margin-inline:auto}
+.skip{position:fixed;top:12px;left:12px;z-index:8;padding:10px 18px;background:white;transform:translateY(-150%)}.skip:focus{transform:none}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:84px}.brand{display:inline-flex;gap:10px;align-items:center;font-family:var(--display);font-weight:800;text-decoration:none;white-space:nowrap}.brand b{display:grid;place-items:center;width:35px;height:35px;background:var(--ink);color:#fff;border-radius:11px;font-size:12px;letter-spacing:.03em}.nav nav{display:flex;align-items:center;gap:clamp(12px,2.6vw,36px)}.nav nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;min-height:44px;display:inline-flex;align-items:center}.nav nav a:hover,.foot a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.eyebrow{display:flex;align-items:center;gap:8px;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.17em;color:var(--accent)}.eyebrow:before{content:"";height:8px;width:8px;border-radius:50%;background:#a75068;flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:clamp(24px,4vw,66px);align-items:center;padding-block:clamp(22px,5vw,72px) clamp(32px,6vw,78px)}
+.hero-copy{padding-block:14px}.hero h1{margin:16px 0 20px;font-family:var(--display);font-size:clamp(42px,5.3vw,77px);letter-spacing:-.073em;line-height:1.02;font-weight:800;max-width:10.5ch}.hero h1 em{font-style:normal;color:var(--accent)}.lede{max-width:43ch;font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:27px}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;min-height:48px;padding:10px 17px;border-radius:11px;text-decoration:none;font-weight:700;font-size:14px}.button.primary{background:var(--accent);color:#fff}.button.primary:hover{background:#562032}.button.secondary{border-color:#c9aeb3;background:transparent}.button.secondary:hover{background:#f2e2e0}
+.stage-card{position:relative;isolation:isolate;overflow:hidden;align-self:stretch;display:grid;justify-items:center;align-content:end;min-height:490px;border:1px solid #e8c7cd;border-radius:30px;background:radial-gradient(ellipse 72% 65% at 51% 43%,#fff9f5 0%,#fce8e6 53%,transparent 100%),linear-gradient(137deg,#e2aeb9,#f4d5d7 50%,#d9a1af)}
+.stage-card:before{content:"";position:absolute;z-index:-1;top:9%;left:16%;width:69%;aspect-ratio:1;border:1px solid #fff8f5;border-radius:100%}.stage-head{position:absolute;top:18px;left:18px;right:18px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px}.stage-tag{padding:6px 9px;border:1px solid #cba3ae;background:#fff8f6e8;border-radius:7px;color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}.stage-num{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--accent)}
+.wrap{position:relative;width:100%;max-width:720px;aspect-ratio:1230/1040;margin-bottom:35px}.poster,#stage{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.poster{pointer-events:none}.wrap.ready .poster{visibility:hidden}#stage{display:block} .wrap.ready #stage{cursor:pointer}
+.motion-control{position:absolute;z-index:3;bottom:13px;left:50%;transform:translateX(-50%);min-height:40px;padding:6px 14px;border:1px solid #bb8f9b;border-radius:99px;background:#fff8f6;color:var(--ink);white-space:nowrap;font-size:12px;font-weight:700;cursor:pointer}.motion-control[hidden]{display:none}.motion-control:hover{background:white}.motion-control svg{vertical-align:-2px;margin-left:2px}.bubble{position:absolute;z-index:4;top:9%;left:50%;padding:6px 12px;min-width:0;max-width:82%;border-radius:99px;background:#fffaf7;color:var(--ink);font-size:12px;font-weight:700;box-shadow:0 6px 20px #42132422;opacity:0;transform:translate(-50%,5px);transition:opacity .22s,transform .22s;pointer-events:none}.bubble.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.bubble[data-side=l]{left:27%}.bubble[data-side=r]{left:74%}.bubble a{text-underline-offset:3px}
+.stripe{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 24px;padding-block:18px;border-block:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:600}.stripe strong{color:var(--ink);font-size:12px;letter-spacing:.11em;text-transform:uppercase}.stripe span{word-spacing:.08em}
+.section{padding-block:clamp(65px,9vw,125px)}.section h2,.contact h2{font-family:var(--display);font-size:clamp(34px,5vw,63px);line-height:1.05;letter-spacing:-.063em;margin-top:11px}.section-top{display:grid;grid-template-columns:1fr .7fr;gap:18px;align-items:end;margin-bottom:30px}.section-top>p{color:var(--muted);max-width:38ch;justify-self:end}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.work{min-width:0;padding:23px;display:flex;flex-direction:column;gap:13px;background:var(--white);border:1px solid var(--line);border-radius:20px}.work:nth-child(2){background:#f3e0e1}.work:nth-child(3){background:#f0e5dc}.work svg{width:47px;height:47px;display:block;color:var(--accent);stroke:currentColor;stroke-width:1.35;fill:none}.work .number{align-self:flex-end;margin-top:-52px;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.15em}.work h3{margin-top:20px;font-family:var(--display);letter-spacing:-.045em;font-size:clamp(22px,2.3vw,29px);line-height:1.14}.work p{font-size:15px;color:var(--muted);line-height:1.6}.tag{align-self:start;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-top:auto;padding-top:10px}
+.about{border-top:1px solid var(--line);padding-top:clamp(38px,6vw,80px);display:grid;grid-template-columns:1fr .9fr;gap:clamp(16px,6vw,90px);padding-bottom:clamp(60px,8vw,105px)}.about p:not(.eyebrow){color:var(--muted);max-width:52ch;margin-top:12px;font-size:17px}.about .topics{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:20px 0 0}.topics li{border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:13px;color:var(--ink)}
+.contact{border-radius:26px;background:var(--ink);color:#fff5ef;padding:clamp(27px,6vw,70px);display:flex;justify-content:space-between;gap:24px;align-items:center}.contact .eyebrow{color:#f4c2ca}.contact .eyebrow:before{background:#ed9bac}.contact h2{font-size:clamp(33px,4.8vw,58px)}.contact p:not(.eyebrow){color:#eddae0;margin-top:10px}.contact .button{background:#fff5ef;color:var(--ink);flex:none}.contact .button:hover{background:#f5ccd8}.contact .button:focus-visible{outline-color:#fff}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:28px;color:var(--muted);font-size:13px}.foot a{text-underline-offset:4px}
+@media(max-width:980px){.stage-card{min-height:390px}.work{padding:18px}}
+@media(max-width:760px){.nav{min-height:67px}.hero{grid-template-columns:1fr;padding-top:14px;gap:23px}.hero-copy{padding-bottom:0}.hero h1{font-size:clamp(46px,10vw,68px);max-width:12ch;margin-block:12px 14px}.stage-card{min-height:0;border-radius:22px}.wrap{width:min(100%,560px);margin-top:32px}.section-top,.about{grid-template-columns:1fr}.section-top>p{justify-self:start}.grid{grid-template-columns:1fr}.work{padding:20px}.contact{align-items:flex-start;flex-direction:column}.stripe{gap:8px 15px}}
+@media(max-width:370px){.brand{gap:6px;font-size:14px}.brand b{width:29px;height:29px}.nav nav{gap:10px}.nav nav a{font-size:13px}.stage-head{left:12px;right:12px}.hero h1{font-size:41px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bubble{transition:none}}
 </style>
 </head>
 <body>
-<header class="nav"><a href="#">Selva</a><nav><a href="#portfolio">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
-
-<section class="hero" id="hero">
-  <div class="note">
-    <span class="hi">I'm Selva</span>
-    <span class="role">Amazon Account Manager</span>
-    <p class="hint"><span class="cur" aria-hidden="true"><i></i><svg viewBox="0 0 16 16"><path d="M2 1.5l11 5.2-4.6 1.4L6.6 13z" fill="#8c5d69"/></svg></span><span class="hint-text">Move cursor to call me !</span></p>
+<a class="skip" href="#hero">Skip to main content</a>
+<header class="nav bound" id="top">
+  <a class="brand" href="#top"><b aria-hidden="true">SM</b><span>Selva M</span></a>
+  <nav aria-label="Portfolio"><a href="#portfolio">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="hero bound" id="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow">Marketplace operations</p>
+    <h1 id="hero-title">I keep marketplace <em>work moving.</em></h1>
+    <p class="lede">I’m Selva, an Amazon account manager. I help brands launch products, fix listings, and keep fulfilment and account health on track.</p>
+    <div class="actions" aria-label="Explore the portfolio">
+      <a class="button primary" href="#portfolio">Explore my work <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 8 8m-5 0h5V7"/></svg></a>
+      <a class="button secondary" href="#contact">Get in touch</a>
+    </div>
   </div>
-  <div class="wrap">
-    <canvas id="stage" role="img" aria-label="Animated illustration of Selva working at his laptop"></canvas>
-    <p class="bubble" data-side="c" aria-live="polite"></p>
+  <div class="stage-card">
+    <div class="stage-head" aria-hidden="true"><span class="stage-tag">At the desk</span><span class="stage-num">FIG. 01</span></div>
+    <div class="wrap">
+      <img class="poster" src="./frames/idle_00.webp" width="720" height="609" alt="" fetchpriority="high">
+      <canvas id="stage" role="img" aria-label="Illustrated character working at a laptop"></canvas>
+      <p class="bubble" data-side="c"></p>
+    </div>
+    <button class="motion-control" type="button" hidden><span class="hint-text">Play greeting</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 8-8m-5 0h5v5"/></svg></button>
   </div>
 </section>
-
+<div class="stripe bound" aria-label="Markets and platforms">
+  <strong>Marketplace toolkit</strong><span>Amazon Seller Central</span><span>Walmart Marketplace</span><span>eBay</span><span>FBA / FBM</span>
+</div>
+<section class="section bound" id="portfolio" aria-labelledby="work-title">
+  <div class="section-top">
+    <div><p class="eyebrow">01 / Work</p><h2 id="work-title">What I work on</h2></div>
+    <p>Three areas where I help marketplace teams, from getting a product live to resolving the cases that can hold it back.</p>
+  </div>
+  <div class="grid">
+    <article class="work">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="9" width="30" height="26" rx="4"/><path d="M7 16h30M13 13h1m4 0h1m4 0h1M13 22h10m-10 5h16m-16 4h11"/></svg><span class="number" aria-hidden="true">01</span>
+      <h3>Catalog &amp; listings</h3><p>Build product pages, organise variations, and resolve catalog issues so shoppers can find and compare the right product.</p><span class="tag">Product discovery</span>
+    </article>
+    <article class="work">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6l14 6v9c0 8-5 14-14 18-9-4-14-10-14-18v-9z"/><path d="m15 22 5 5 10-10"/></svg><span class="number" aria-hidden="true">02</span>
+      <h3>Account health</h3><p>Investigate performance issues, put evidence in order, and make the next step clear in Seller Support cases.</p><span class="tag">Seller support</span>
+    </article>
+    <article class="work">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="m22 6 15 8v16l-15 8-15-8V14zm0 16 15-8M7 14l15 8v16M15 10l15 8v8"/></svg><span class="number" aria-hidden="true">03</span>
+      <h3>Fulfilment operations</h3><p>Coordinate FBA and FBM work and follow shipments, returns, or inventory issues through to resolution.</p><span class="tag">Day-to-day operations</span>
+    </article>
+  </div>
+</section>
+<section class="section about bound" id="about" aria-labelledby="about-title">
+  <div><p class="eyebrow">02 / About</p><h2 id="about-title">Hi, I’m Selva.</h2></div>
+  <div><p>I work behind the storefront, where sharp listings, reliable fulfilment, and good follow-through matter. My focus is Amazon marketplace operations, with experience supporting Walmart and eBay as well.</p><ul class="topics"><li>Seller Central</li><li>Brand Registry</li><li>Catalog management</li><li>FBA / FBM</li></ul></div>
+</section>
+<section class="contact bound" id="contact" aria-labelledby="contact-title">
+  <div><p class="eyebrow">03 / Contact</p><h2 id="contact-title">Let’s talk marketplace.</h2><p>Find me on LinkedIn for marketplace operations and collaboration.</p></div>
+  <a class="button" href="https://www.linkedin.com/in/selva-amalraj-m-a6904945/">Connect on LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 8-8m-5 0h5v5"/></svg></a>
+</section>
+</main>
+<footer class="foot bound"><span>Selva M · Marketplace operations</span><a href="#top">Back to top</a></footer>
 <script>
+
 /* Portable hero: mountHero(rootEl, {counts, base | frames}) -> destroy().
    In React: call it in useEffect with a ref and return the destroy function. */
 function mountHero(root,opt){
   const C=opt.counts,FPS=12,base=opt.base||'frames/',$=s=>root.querySelector(s);
-  const cv=$('#stage'),ctx=cv.getContext('2d'),wrap=$('.wrap'),bub=$('.bubble'),hintEl=$('.hint-text');
+  const cv=$('#stage'),ctx=cv.getContext('2d'),wrap=$('.wrap'),bub=$('.bubble'),hintEl=$('.hint-text'),control=$('.motion-control');
   const ghost=document.createElement('canvas'),gx=ghost.getContext('2d');
   const mob=matchMedia('(max-width:820px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const touch=matchMedia('(hover:none)').matches;
-  if(touch||mob.matches)hintEl.textContent='Tap to call me !';
+  if(reduce||!ctx)return;
+  hintEl.textContent='Play greeting';
   const REACT={left:{n:'left',peak:30,hold:[30,C.left-1]},right:{n:'right',peak:28,hold:[28,C.right-1]}};
   const GREET=['g1','g2','g3'];
-  const imgs={};let W=0,H=0,ghostA=0,ready=false,S={mode:'idle',n:'idle',t:0,dir:1},zone=null,pend=0,bt=0,raf=0,last=0;
+  const imgs={};let W=0,H=0,ghostA=0,ready=false,visible=true,S={mode:'idle',n:'idle',t:0,dir:1},zone=null,pend=0,bt=0,raf=0,last=0;
 
   const url=(n,i)=>opt.frames?opt.frames[n][i]:base+n+'_'+String(i).padStart(2,'0')+'.webp';
-  const load=n=>Promise.all(Array.from({length:C[n]},(_,i)=>{const im=new Image();im.src=url(n,i);return im.decode().then(()=>im,()=>im)})).then(a=>imgs[n]=a);
+  const load=n=>Promise.all(Array.from({length:C[n]},(_,i)=>{const im=new Image();im.src=url(n,i);return im.decode().then(()=>im,()=>null)})).then(a=>a.every(Boolean)?(imgs[n]=a):null);
 
   function say(t,side,link){
-    clearTimeout(bt);bub.classList.remove('on');if(!t)return;
+    clearTimeout(bt);bub.classList.remove('on');bub.replaceChildren();if(!t)return;
     bt=setTimeout(()=>{bub.dataset.side=side||'c';
-      bub.innerHTML=link?'<a href="#portfolio">'+t+'<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg></a>':t;
+      if(link){const a=document.createElement('a');a.href='#portfolio';a.textContent=t+' ↓';bub.replaceChildren(a)}
+      else bub.textContent=t;
       bub.classList.add('on')},170);
   }
   function snap(){if(!W)return;gx.clearRect(0,0,W,H);gx.drawImage(cv,0,0);ghostA=1}
   function toIdle(){snap();S={mode:'idle',n:'idle',t:0,dir:1}}
   function trigger(z){
-    if(!ready)return;
+    if(!ready||!visible)return;
     if(z==='center'){
       if(S.mode==='greet'||!(imgs.g1&&imgs.g2&&imgs.g3))return;
       snap();S={mode:'greet',n:'g1',t:0,gi:0};say("Hey, it's you!",'c');
@@ -164,20 +179,34 @@ function mountHero(root,opt){
   const zoneOf=x=>{const r=root.getBoundingClientRect(),p=(x-r.left)/r.width;return p<.34?'left':p>.66?'right':'center'};
   function onMove(e){
     if(e.pointerType==='touch'||mob.matches)return;
+    if(e.target.closest('a,button'))return;
     const z=zoneOf(e.clientX);if(z===zone)return;
     zone=z;clearTimeout(pend);pend=setTimeout(()=>trigger(z),z==='center'?170:110);
   }
   function onLeave(){zone=null;clearTimeout(pend)}
   const onTap=()=>trigger('center');
-  const ro=new ResizeObserver(size);ro.observe(cv);
-  root.addEventListener('pointermove',onMove,{passive:true});root.addEventListener('pointerleave',onLeave);cv.addEventListener('click',onTap);
+  let io;
+  const ro=new ResizeObserver(()=>{size();if(ready)draw()});ro.observe(cv);
+  root.addEventListener('pointermove',onMove,{passive:true});root.addEventListener('pointerleave',onLeave);cv.addEventListener('click',onTap);control.addEventListener('click',onTap);
 
   load('idle').then(()=>{
-    size();ready=true;wrap.classList.add('ready');raf=requestAnimationFrame(frame);
-    return ['left','right','g1','g2','g3'].reduce((p,n)=>p.then(()=>load(n)),Promise.resolve());
-  }).then(()=>{if(mob.matches)setTimeout(()=>trigger('center'),700)});
+    if(!imgs.idle)return;
+    size();ready=true;draw();wrap.classList.add('ready');
+    if('IntersectionObserver' in window){
+      io=new IntersectionObserver(([entry])=>{
+        visible=entry.isIntersecting;
+        if(visible&&!raf){last=0;raf=requestAnimationFrame(frame)}
+        if(!visible&&raf){cancelAnimationFrame(raf);raf=0}
+      });
+      io.observe(root);
+    }else raf=requestAnimationFrame(frame);
+    return Promise.all(['g1','g2','g3'].map(load)).then(()=>{
+      if(imgs.g1&&imgs.g2&&imgs.g3)control.hidden=false;
+      if(!touch&&!mob.matches)return Promise.all(['left','right'].map(load));
+    });
+  });
 
-  return()=>{cancelAnimationFrame(raf);ro.disconnect();clearTimeout(pend);clearTimeout(bt);
+  return()=>{cancelAnimationFrame(raf);ro.disconnect();io?.disconnect();control.removeEventListener('click',onTap);clearTimeout(pend);clearTimeout(bt);
     root.removeEventListener('pointermove',onMove);root.removeEventListener('pointerleave',onLeave);cv.removeEventListener('click',onTap)};
 }
 window.__F=null;
