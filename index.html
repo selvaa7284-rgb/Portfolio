@@ -40,6 +40,35 @@
 @media(max-width:760px){.nav{min-height:67px}.hero{grid-template-columns:1fr;padding-top:14px;gap:23px}.hero-copy{padding-bottom:0}.hero h1{font-size:clamp(46px,10vw,68px);max-width:12ch;margin-block:12px 14px}.stage-card{min-height:0;border-radius:22px}.wrap{width:min(100%,560px);margin-top:32px}.section-top,.about{grid-template-columns:1fr}.section-top>p{justify-self:start}.grid{grid-template-columns:1fr}.work{padding:20px}.contact{align-items:flex-start;flex-direction:column}.stripe{gap:8px 15px}}
 @media(max-width:370px){.brand{gap:6px;font-size:14px}.brand b{width:29px;height:29px}.nav nav{gap:10px}.nav nav a{font-size:13px}.stage-head{left:12px;right:12px}.hero h1{font-size:41px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bubble{transition:none}}
+
+/* Portfolio hover: one shared light source for the Work cards. */
+@media (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .work{position:relative;isolation:isolate}
+  .work::before,.work::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    pointer-events:none;opacity:0;transition:opacity 190ms ease-out
+  }
+  .work::before{
+    z-index:-1;
+    background:radial-gradient(205px circle at var(--work-light-x,50%) var(--work-light-y,50%),
+      rgba(255,249,245,.88),rgba(255,249,245,.46) 44%,transparent 100%)
+  }
+  .work[data-lit]::before{opacity:1}
+  @supports (mask-composite:exclude){
+    .work::after{
+      inset:-1px;z-index:1;padding:1px;
+      background:radial-gradient(195px circle at calc(var(--work-light-x,50%) + 1px) calc(var(--work-light-y,50%) + 1px),
+        #9d4b65,rgba(181,98,122,.70) 42%,transparent 100%);
+      mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+      mask-composite:exclude
+    }
+    .work[data-lit]::after{opacity:1}
+  }
+  .actions .button,.contact .button{
+    transition:background-color 170ms ease-out,border-color 170ms ease-out,box-shadow 170ms ease-out
+  }
+  .actions .button:hover,.contact .button:hover{box-shadow:0 5px 17px rgba(91,35,53,.18)}
+}
 </style>
 </head>
 <body>
@@ -286,6 +315,68 @@ function mountHero(root,opt){
 }
 window.__F=null;
 mountHero(document.getElementById('hero'),{counts:{"g1": 23, "g2": 49, "g3": 41, "idle": 37, "left": 49, "right": 41},frames:window.__F});
+</script>
+
+<script>
+(() => {
+  const enabled = matchMedia('(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
+  const cards = [...document.querySelectorAll('.grid > .work')];
+  if (!cards.length) return;
+  const radius = 205;
+  let point = null, frame = 0;
+  const lit = new Set();
+
+  function clearCard(card) {
+    if (!lit.delete(card)) return;
+    card.removeAttribute('data-lit');
+  }
+  function reset() {
+    point = null;
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    for (const card of lit) clearCard(card);
+  }
+  function paint() {
+    frame = 0;
+    if (!point || !enabled.matches) return;
+    const boxes = cards.map(card => card.getBoundingClientRect());
+    cards.forEach((card, i) => {
+      const box = boxes[i];
+      const x = point.x - box.left, y = point.y - box.top;
+      const dx = Math.max(0, -x, x - box.width);
+      const dy = Math.max(0, -y, y - box.height);
+      if (box.bottom < 0 || box.top > innerHeight || Math.hypot(dx, dy) >= radius) {
+        clearCard(card);
+        return;
+      }
+      card.style.setProperty('--work-light-x', x.toFixed(1) + 'px');
+      card.style.setProperty('--work-light-y', y.toFixed(1) + 'px');
+      if (!lit.has(card)) {
+        lit.add(card);
+        card.setAttribute('data-lit', '');
+      }
+    });
+  }
+  function schedule() {
+    if (point && !frame) frame = requestAnimationFrame(paint);
+  }
+  function track(event) {
+    if (!enabled.matches || event.pointerType !== 'mouse') {
+      reset();
+      return;
+    }
+    point = {x:event.clientX, y:event.clientY};
+    schedule();
+  }
+  document.addEventListener('pointermove', track, {passive:true});
+  document.addEventListener('pointercancel', reset);
+  document.documentElement.addEventListener('pointerleave', reset);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule, {passive:true});
+  addEventListener('blur', reset);
+  enabled.addEventListener('change', reset);
+})();
 </script>
 </body>
 </html>
