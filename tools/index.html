@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Review Amazon listing copy before publishing with this private, browser-only checklist by Selva M.">
+<meta name="description" content="Three browser-only Amazon seller tools by Selva M: listing checks, break-even ACoS and reorder planning.">
 <meta name="color-scheme" content="light"><title>Amazon Seller Tools · Selva M</title>
 <style>
 :root{--paper:#f8f1ed;--ink:#321d26;--muted:#644c56;--accent:#742940;--line:#e3d2d3;--white:#fffaf7;--rose:#f6dfe4;--green:#265841;--amber:#7a4220}
@@ -10,13 +10,13 @@
 ul{padding:0;margin:0;list-style:none}.row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:9px;border-top:1px solid var(--line);padding:10px 0}.row strong{display:block;font-size:14px}.row p{margin:2px 0 0;font-size:13px;color:var(--muted)}.row .icon{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-weight:800;font-size:13px;background:#f6e4d6;color:var(--amber)}.row.ok .icon{background:#e0eee3;color:var(--green)}footer{color:var(--muted);font-size:12px;padding:22px 0 32px}.error{color:var(--accent);font-weight:700;margin:10px 0 0}[hidden]{display:none!important}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding-top:28px}header .wrap{min-height:58px}h1{max-width:13ch}.actions .primary{flex:1 1 auto}.panel{border-radius:19px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head>
-<body><header><div class="wrap"><a href="../" class="brand"><span aria-hidden="true">SM</span>Selva M</a><a class="back" href="../">← Back to portfolio</a></div></header>
-<main class="wrap">
-<section class="hero" aria-labelledby="page-title"><p class="eyebrow">Amazon Seller Tools</p><h1 id="page-title">Listing Readiness <em>Checker.</em></h1>
-<p class="lede">Catch unclear measurements, missing box contents and accessory mix-ups before a buyer has to guess.</p>
-<div class="chips"><span class="chip">6 copy checks</span><span class="chip">No login</span><span class="chip">Text stays in this tab</span></div></section>
-<div class="grid"><section class="panel" aria-labelledby="copy-title">
+.tool-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px}.tool-nav a{display:inline-flex;align-items:center;min-height:44px;padding:7px 13px;text-decoration:none;border:1px solid #cdb7ba;border-radius:11px;font-size:14px;font-weight:750;background:var(--white)}.tool-nav a:hover{background:var(--rose)}.tool-block{margin-top:42px;scroll-margin-top:18px}.tool-heading{margin-bottom:14px}.tool-heading h2{margin:4px 0;font-size:clamp(27px,4vw,43px);line-height:1.1;letter-spacing:-.04em}.tool-heading>p:last-child{color:var(--muted);margin:9px 0 0}.input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}.input-grid .field{margin-top:10px}.input-grid label{font-size:14px}.input-grid input{min-width:0;width:100%;min-height:44px;border:1px solid #cdb7ba;border-radius:10px;background:white;padding:8px 10px;font:inherit;color:var(--ink)}.input-grid input:focus-visible{outline:3px solid #8e3853;outline-offset:3px}.report{margin:9px 0;display:grid;gap:0}.report div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding:9px 0}.report dt{font-size:14px;color:var(--muted)}.report dd{margin:0;font-weight:800;text-align:right}.math-note{margin-top:14px}.callout{padding:10px 12px;background:var(--rose);border-radius:9px;font-size:13px;margin:12px 0}.minor{margin-top:12px}.skip{position:absolute;left:12px;top:8px;transform:translateY(-180%);background:white;padding:8px;z-index:2}.skip:focus{transform:none}@media(max-width:400px){.input-grid{grid-template-columns:1fr}.tool-nav{gap:6px}.tool-nav a{padding:5px 10px;font-size:13px}}</style></head>
+<body><a class="skip" href="#main">Skip to tools</a><header><div class="wrap"><a href="../" class="brand"><span aria-hidden="true">SM</span>Selva M</a><a class="back" href="../">← Back to portfolio</a></div></header>
+<main class="wrap" id="main">
+<section class="hero" aria-labelledby="page-title"><p class="eyebrow">Amazon Seller Tools</p><h1 id="page-title">Amazon Seller <em>Tools.</em></h1>
+<p class="lede">Check a listing, see how much room you have for ads, and plan your next reorder. Use your own numbers or try fictional examples.</p>
+<div class="chips"><span class="chip">3 practical tools</span><span class="chip">No login</span><span class="chip">Your inputs stay in this tab</span></div></section>
+<nav class="tool-nav" aria-label="Choose a seller tool"><a href="#listing">01 · Listing checker</a><a href="#acos">02 · Break-even ACoS</a><a href="#reorder">03 · Reorder planner</a></nav><section id="listing" aria-labelledby="listing-title"><div class="tool-heading"><p class="eyebrow">Tool 01 · Catalog</p><h2 id="listing-title">Listing Readiness Checker</h2><p>Catch unclear sizes, missing box contents and accessory mix-ups.</p></div><div class="grid"><section class="panel" aria-labelledby="copy-title">
 <div class="intro"><h2 id="copy-title">1. Paste your listing</h2><button id="sample" type="button">Try a lunch-box example</button></div>
 <p class="sub">Use this for drafts or existing listings.</p>
 <form id="checker" novalidate>
@@ -29,8 +29,13 @@ ul{padding:0;margin:0;list-style:none}.row{display:grid;grid-template-columns:28
 <p id="status" class="status" role="status" aria-live="polite" tabindex="-1">Ready when you are</p>
 <div id="results" hidden><div class="meter" aria-hidden="true"><span id="fill"></span></div><ul id="findings"></ul></div>
 <p id="empty" class="hint">Your suggestions will appear here. Start with the example if you want to see how it works.</p>
-<noscript><p>Enable JavaScript to use the checklist. It runs entirely inside this page.</p></noscript></section></div>
-<footer>Made by Selva M. Not affiliated with Amazon. This checklist does not verify policy compliance, photos, or factual accuracy. No data is sent or saved by this tool.</footer>
+<noscript><p>Enable JavaScript to use the checklist. It runs entirely inside this page.</p></noscript></section></div></section><section class="tool-block" id="acos" aria-labelledby="acos-title"><div class="tool-heading"><p class="eyebrow">Tool 02 · Advertising</p><h2 id="acos-title">Break-even ACoS calculator</h2><p>Find the most you can spend on ads before the average ad-attributed sale stops contributing profit.</p></div>
+<div class="grid"><section class="panel"><form id="acos-form"><div class="input-grid"><div class="field"><label for="acos-price">Net selling price ($)</label><input id="acos-price" name="price" type="number" min=".01" step=".01" inputmode="decimal" required placeholder="24.99"><p class="hint">Revenue per one order-equivalent unit, after discounts, before Amazon fees.</p></div><div class="field"><label for="acos-fees">Amazon fees per unit ($)</label><input id="acos-fees" name="fees" type="number" min="0" step=".01" inputmode="decimal" required placeholder="8.25"><p class="hint">Include referral and fulfillment fees if applicable.</p></div><div class="field"><label for="acos-cogs">Landed product cost ($)</label><input id="acos-cogs" name="cogs" type="number" min="0" step=".01" inputmode="decimal" required placeholder="5.50"><p class="hint">Include product, inbound freight, and duties if applicable.</p></div><div class="field"><label for="acos-other">Other variable costs ($)</label><input id="acos-other" name="other" type="number" min="0" step=".01" inputmode="decimal" required placeholder="0.75"><p class="hint">Exclude ads and costs already counted above.</p></div><div class="field"><label for="acos-returns">Expected returns cost per sale ($)</label><input id="acos-returns" name="returns" type="number" min="0" step=".01" inputmode="decimal" required placeholder="0.60"><p class="hint">Average net loss spread across all sales, not the full cost of one returned unit.</p></div></div><div class="actions"><button class="primary">Calculate break-even ACoS</button><button type="button" id="acos-example">Try an example</button><button type="reset">Clear</button></div></form></section>
+<section class="panel" aria-labelledby="acos-output-title"><div class="intro"><h2 id="acos-output-title">Your ad-spend ceiling</h2></div><p id="acos-status" role="status" aria-live="polite" tabindex="-1" class="status">Waiting for your numbers</p><div id="acos-result"></div><p class="hint math-note">Break-even ACoS = pre-ad contribution ÷ sales revenue. Assumes ad-attributed orders have these same unit economics. Excludes fixed overhead and taxes. If your Amazon Ads reporting revenue differs from the entered net selling price, adjust the comparison. This is not a target ACoS or a guarantee of profit.</p><a class="hint" href="https://advertising.amazon.com/resources/faq" target="_blank" rel="noopener noreferrer">Amazon Ads: What is ACoS? ↗</a></section></div></section>
+<section class="tool-block" id="reorder" aria-labelledby="stock-title"><div class="tool-heading"><p class="eyebrow">Tool 03 · Inventory</p><h2 id="stock-title">Reorder planner</h2><p>Estimate how soon to reorder and how much stock to buy at your current sales pace.</p></div>
+<div class="grid"><section class="panel"><form id="stock-form"><div class="input-grid"><div class="field"><label for="stock-stock">Sellable units on hand</label><input id="stock-stock" name="stock" type="number" min="0" step="1" inputmode="numeric" required placeholder="120"></div><div class="field"><label for="stock-incoming">Confirmed incoming units</label><input id="stock-incoming" name="incoming" type="number" min="0" step="1" inputmode="numeric" required placeholder="30"><p class="hint">Only count arrivals you expect before they are needed.</p></div><div class="field"><label for="stock-rate">Average units sold per day</label><input id="stock-rate" name="rate" type="number" min="0.01" step="any" inputmode="decimal" required placeholder="6"></div><div class="field"><label for="stock-lead">Days until replenishment arrives</label><input id="stock-lead" name="lead" type="number" min="0" step="1" inputmode="numeric" required placeholder="21"><p class="hint">From placing an order to stock becoming sellable.</p></div><div class="field"><label for="stock-buffer">Extra days of safety stock</label><input id="stock-buffer" name="buffer" type="number" min="0" step="1" inputmode="numeric" required placeholder="7"></div><div class="field"><label for="stock-coverage">Target coverage days</label><input id="stock-coverage" name="coverage" type="number" min="0" step="1" inputmode="numeric" required placeholder="45"><p class="hint">Total days from today. Must cover lead time plus buffer.</p></div></div><div class="actions"><button class="primary">Plan the next order</button><button type="button" id="stock-example">Try an example</button><button type="reset">Clear</button></div></form></section>
+<section class="panel" aria-labelledby="stock-output-title"><div class="intro"><h2 id="stock-output-title">Your inventory plan</h2></div><p id="stock-status" role="status" aria-live="polite" tabindex="-1" class="status">Waiting for your numbers</p><div id="stock-result"></div><p class="hint math-note">Reorder point = daily sales × (lead time + buffer), rounded up. Suggested purchase = units needed for target coverage minus on-hand and eligible incoming units. The estimate assumes steady demand and timely arrivals; check promotions, supplier minimums, and shipment dates before ordering.</p></section></div></section>
+<footer>Made by Selva M. Not affiliated with Amazon. These tools do not verify policy compliance, photos, or factual accuracy. No data is sent or saved by this tool.</footer>
 </main>
 <script>
 (function(){
@@ -74,4 +79,46 @@ el('sample').addEventListener('click',()=>{
  bullets.value='Overall size: 8 × 5 in.\nFits most insulated lunch bags.\nWorks with small cutlery sets.';
  run(true);
 });
+
+const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const integer=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+const days=n=>Number.isFinite(n)?n.toFixed(1)+' days':'—';
+function calcAcos({price,fees,cogs,other,returns}){
+  const contrib=Math.round((price-fees-cogs-other-returns)*100)/100;
+  return {contrib,acos:contrib/price*100,ceiling:Math.max(0,contrib)};
+}
+function calcStock({stock,incoming,rate,lead,buffer,coverage}){
+  const supply=stock+incoming, minDays=lead+buffer;
+  const up=n=>Math.ceil(n-1e-9);
+  return {point:up(rate*minDays),order:Math.max(0,up(rate*coverage)-supply),onHand:stock/rate,total:supply/rate,wait:Math.max(0,(supply-up(rate*minDays))/rate),alert:stock/rate<lead&&incoming>0};
+}
+function showReport(target,rows,note){
+  target.replaceChildren();
+  if(rows.length){const dl=document.createElement('dl');dl.className='report';for(const [k,v] of rows){const wrap=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;wrap.append(dt,dd);dl.append(wrap)}target.append(dl)}
+  if(note){const p=document.createElement('p');p.className='callout';p.textContent=note;target.append(p)}
+}
+function calculator(prefix,example,compute){
+ const form=el(prefix+'-form'), output=el(prefix+'-result'), label=el(prefix+'-status');
+ const inputs=Array.from(form.querySelectorAll('input'));const get=()=>Object.fromEntries(inputs.map(i=>[i.name,i.valueAsNumber]));
+ function run(){
+   if(!form.reportValidity())return;
+   const data=get();
+   if(Object.values(data).some(x=>!Number.isFinite(x)||x>100000000)){label.textContent='Enter reasonable positive values and try again.';output.replaceChildren();label.focus();return}
+   const {title,rows,note}=compute(data);label.textContent=title;showReport(output,rows,note);label.focus();
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();run()});
+ form.addEventListener('input',()=>{if(output.childElementCount){output.replaceChildren();label.textContent='Numbers changed. Recalculate to update.'}});
+ el(prefix+'-example').addEventListener('click',()=>{for(const i of inputs)i.value=example[i.name];run()});
+ form.addEventListener('reset',()=>{label.textContent='Waiting for your numbers';output.replaceChildren()});
+}
+calculator('acos',{price:24.99,fees:8.25,cogs:5.50,other:.75,returns:.60},data=>{
+ const {contrib,acos,ceiling}=calcAcos(data);
+ const title=contrib>0?acos.toFixed(1)+'% break-even ACoS':contrib===0?'Already at break-even, before ads':'Already losing money, before ads';
+ return {title,rows:[['Pre-ad contribution per sale',dollars.format(contrib)],['Ad-spend ceiling per attributed sale',dollars.format(ceiling)]],note:contrib<=0?'There is no profitable ad-spend budget on these assumptions. Review your selling price and costs first.':''};
+});
+calculator('stock',{stock:120,incoming:30,rate:6,lead:21,buffer:7,coverage:45},data=>{
+ if(data.coverage<data.lead+data.buffer)return {title:'Increase your target coverage days',rows:[],note:'Target coverage must be at least lead time plus the safety buffer.'};
+ const x=calcStock(data);return {title:x.wait<=0?'Reorder point reached':'Review your next order in about '+days(x.wait),rows:[['Reorder point',integer.format(x.point)+' units'],['Suggested units to purchase',integer.format(x.order)+' units'],['Sellable stock covers',days(x.onHand)],['Coverage including eligible arrivals',days(x.total)]],note:x.alert?'On-hand stock alone may run out before replenishment. Confirm the arrival date of incoming units before relying on them.':''};
+});
+
 </script></body></html>
