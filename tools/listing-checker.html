@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Catch missing sizes, box contents, and accessory details before shoppers have to guess."><title>Listing Readiness Checker · Selva M</title><link rel="stylesheet" href="tools.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="brand" href="../index.html"><span aria-hidden="true">SM</span>Selva M</a><a class="back" href="../index.html">← Portfolio</a></div></header><main class="wrap" id="main"><section class="hero"><p class="eyebrow">01 · Listing quality</p><h1>Listing Readiness Checker</h1><p class="lede">Catch missing sizes, box contents, and accessory details before shoppers have to guess.</p></section><nav class="tool-nav" aria-label="Amazon tools"><a href="index.html">All tools</a><a href="listing-checker.html" aria-current="page">Listing checker</a><a href="break-even-acos.html">Break-even ACoS</a><a href="reorder-planner.html">Reorder planner</a></nav><section aria-label="Use the Listing Readiness Checker"><div class="grid"><section class="panel" aria-labelledby="copy-title">
+<div class="intro"><h2 id="copy-title">1. Paste your listing</h2><button id="sample" type="button">Try a lunch-box example</button></div>
+<p class="sub">Use this for drafts or existing listings.</p>
+<form id="checker" novalidate>
+<div class="field"><label for="title">Product title</label><textarea id="title" rows="2" maxlength="600" autocomplete="off" placeholder="e.g. Reusable bento lunch box"></textarea></div>
+<div class="field"><label for="bullets">Bullet points</label><textarea id="bullets" rows="6" maxlength="6000" autocomplete="off" aria-describedby="bullet-hint" placeholder="Easy to clean&#10;Fits an insulated lunch bag"></textarea><p id="bullet-hint" class="hint">Enter one bullet per line.</p></div>
+<p id="error" class="error" role="alert" hidden>Enter a title or at least one bullet to get started.</p>
+<div class="actions"><button class="primary" type="submit">Check listing</button><button type="reset">Clear</button></div></form></section>
+<section class="panel" aria-labelledby="review-title" id="review">
+<div class="intro"><h2 id="review-title">2. Review the checks</h2></div><p class="sub">Suggestions based on your copy, not an Amazon policy or image review.</p>
+<p id="status" class="status" role="status" aria-live="polite" tabindex="-1">Ready when you are</p>
+<div id="results" hidden><div class="meter" aria-hidden="true"><span id="fill"></span></div><ul id="findings"></ul></div>
+<p id="empty" class="hint">Your suggestions will appear here. Start with the example if you want to see how it works.</p>
+<noscript><p>Enable JavaScript to use the checklist. It runs entirely inside this page.</p></noscript></section></div></section><footer>Made by Selva M. Not affiliated with Amazon. Your inputs aren’t sent or saved.</footer></main><script src="listing-checker.js" defer></script></body></html>
